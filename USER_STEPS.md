@@ -16,9 +16,12 @@
    註冊。它會顯示一段 `firebaseConfig = { apiKey: ..., authDomain: ..., ... }`，
    **把整段截圖或複製下來傳給主代理**（這不是秘密金鑰，是公開識別資訊）。
 
-## B. App Check debug token（約 2 分鐘，在 A 之後、agent 通知你時才做）
-- agent 部署測試時會給你一串 debug token；在 Firebase Console →
-  App Check → Apps → 選 Web app → Manage debug tokens → Add token，貼上即可。
+## B. App Check 設定（約 3 分鐘，agent 給你 Hosting 網址後才做）
+- 主要路徑（正式站）：Firebase Console → App Check → 選 Web app →
+  註冊 **reCAPTCHA v3**，網域填 agent 給你的 Hosting 網域；它會給一組 Site Key，
+  把 Site Key 傳給主代理，agent 填進設定後重新部署，正式站就能用。
+- 本機測試才需要 debug token：agent 若請你加，在 App Check → Apps →
+  Manage debug tokens → Add token 貼上即可。
 
 ## C. GitHub 推 repo（二選一，約 2 分鐘）
 - 方案 1（推薦）：在手機 GitHub App／網頁，於 fruitanna 帳號建一個空的 public repo

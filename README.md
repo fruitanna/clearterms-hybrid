@@ -66,10 +66,11 @@ Prerequisites: Node 20+, a Firebase project on the **Spark (no-cost) plan**.
    required APIs and enforces App Check.
 2. Project settings → **Your apps** → add a Web app → copy its `firebaseConfig`.
 3. Paste the values into `src/firebase-config.js`.
-4. App Check: for `localhost`, the app uses the debug provider automatically. Copy the debug
-   token printed in the browser console into Firebase Console → **App Check → Apps →
-   Manage debug tokens**. (For a production domain, register reCAPTCHA v3 and set
-   `appCheckSiteKey` in the same config file.)
+4. App Check: on `localhost` (or whenever no site key is configured) the app enables App
+   Check debug mode automatically — copy the debug token printed in the browser console
+   into Firebase Console → **App Check → Apps → Manage debug tokens**. For the hosted
+   production domain, register reCAPTCHA v3 for the domain in the App Check console and
+   set `appCheckSiteKey` in the same config file.
 5. `npm install && npm run dev`
 
 ## Deploy

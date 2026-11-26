@@ -8,7 +8,7 @@
 // That value — not the requested mode — drives the badge on every result card.
 
 import { initializeApp } from 'firebase/app';
-import { initializeAppCheck, DebugProvider, ReCaptchaV3Provider } from 'firebase/app-check';
+import { initializeAppCheck, ReCaptchaV3Provider } from 'firebase/app-check';
 import { getAI, getGenerativeModel, GoogleAIBackend, InferenceMode } from 'firebase/ai';
 import { firebaseConfig, appCheckSiteKey, isConfigured } from './firebase-config.js';
 import { SAMPLES } from './samples.js';
@@ -30,16 +30,18 @@ function initFirebase() {
   }
   const app = initializeApp(firebaseConfig);
 
-  // Firebase AI Logic requires App Check. Use reCAPTCHA v3 when a site key is
-  // configured; otherwise fall back to the debug provider (debug tokens are
-  // accepted for hackathon submissions — see README).
-  if (self.location.hostname === 'localhost' || !appCheckSiteKey) {
+  // Firebase AI Logic requires App Check. Current SDKs have no DebugProvider
+  // class: debug mode is enabled by setting the FIREBASE_APPCHECK_DEBUG_TOKEN
+  // global BEFORE initializeAppCheck — the SDK then exchanges the debug token
+  // (printed to the browser console) instead of calling the provider. Debug
+  // tokens are accepted for hackathon submissions — see README. With a real
+  // reCAPTCHA v3 site key configured, production traffic uses reCAPTCHA.
+  const debugAppCheck = self.location.hostname === 'localhost' || !appCheckSiteKey;
+  if (debugAppCheck) {
     self.FIREBASE_APPCHECK_DEBUG_TOKEN = true;
   }
   initializeAppCheck(app, {
-    provider: appCheckSiteKey
-      ? new ReCaptchaV3Provider(appCheckSiteKey)
-      : new DebugProvider(),
+    provider: new ReCaptchaV3Provider(appCheckSiteKey || 'debug-mode-no-site-key'),
     isTokenAutoRefreshEnabled: true,
   });
 
@@ -179,7 +181,8 @@ async function runInference(mode, prompt, { json = false } = {}) {
   const response = result.response;
   return {
     text: response.text(),
-    source: response.inferenceSource || (mode.includes('CLOUD') ? 'IN_CLOUD' : 'ON_DEVICE'),
+    // SDK values are "on_device" | "in_cloud" (lowercase) — normalize later.
+    source: response.inferenceSource || (mode.includes('CLOUD') ? 'in_cloud' : 'on_device'),
     ms,
   };
 }
@@ -195,7 +198,7 @@ function parseJsonLoose(text) {
 // ── Rendering ────────────────────────────────────────────────────────────────
 function badge(source, simulated = false) {
   if (simulated) return '<span class="badge badge-sim">SIMULATED · preview mode</span>';
-  return source === 'ON_DEVICE'
+  return String(source).toLowerCase().includes('device')
     ? '<span class="badge badge-device">📱 ON-DEVICE · Gemini Nano</span>'
     : '<span class="badge badge-cloud">☁️ IN-CLOUD · Gemini</span>';
 }
