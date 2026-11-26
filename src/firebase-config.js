@@ -13,12 +13,13 @@
 // ─────────────────────────────────────────────────────────────────────────────
 
 export const firebaseConfig = {
-  apiKey: 'REPLACE_ME',
-  authDomain: 'REPLACE_ME',
-  projectId: 'REPLACE_ME',
-  storageBucket: 'REPLACE_ME',
-  messagingSenderId: 'REPLACE_ME',
-  appId: 'REPLACE_ME',
+  apiKey: 'AIzaSyBwsHAwkHIvNaaS-HHwn7hFD_YuFgK3IfE',
+  authDomain: 'clearterms-hybrid.firebaseapp.com',
+  projectId: 'clearterms-hybrid',
+  storageBucket: 'clearterms-hybrid.firebasestorage.app',
+  messagingSenderId: '1028991751097',
+  appId: '1:1028991751097:web:ddaaed679474d4260f1c68',
+  measurementId: 'G-TH2N3J89SN',
 };
 
 // Optional: if you register App Check with reCAPTCHA v3 for your hosting
