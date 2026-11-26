@@ -1,0 +1,1 @@
+{"dependencies":{"firebase":"^13.0.0"},"description":"ClearTerms — Hybrid AI Contract Reader built with Firebase AI Logic (on-device Gemini Nano + cloud Gemini).","devDependencies":{"vite":"^7.0.0"},"name":"clearterms-hybrid","private":true,"scripts":{"build":"vite build","dev":"vite","preview":"vite preview"},"type":"module","version":"1.0.0"}

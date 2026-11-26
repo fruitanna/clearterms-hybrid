@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ClearTerms — Hybrid AI Contract Reader</title>
+    <meta
+      name="description"
+      content="Paste any contract or terms of service. Get an instant, private gist on-device with Gemini Nano, and a deep clause-by-clause risk review in the cloud — powered by Firebase AI Logic hybrid inference."
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="logo" aria-hidden="true">§</span>
+        <div>
+          <h1>ClearTerms</h1>
+          <p class="tagline">Hybrid AI Contract Reader</p>
+        </div>
+      </div>
+      <div class="engine-status" id="engineStatus" title="Live status of the two inference engines">
+        <span class="chip chip-device"><span class="dot" id="nanoDot"></span>On-device · Gemini Nano <b id="nanoState">checking…</b></span>
+        <span class="chip chip-cloud"><span class="dot dot-cloud"></span>Cloud · Gemini <b id="cloudState">via Firebase AI Logic</b></span>
+      </div>
+    </header>
+
+    <section class="hero">
+      <h2>Read the fine print — <em>before</em> it reads you.</h2>
+      <p>
+        Paste any contract, freelance agreement, or terms of service. ClearTerms gives you an
+        <strong>instant gist on-device</strong> — private, offline, nothing leaves your browser —
+        and a <strong>deep clause-by-clause risk review in the cloud</strong> only when you ask for it.
+        Every answer is labeled with the engine that produced it, straight from Firebase AI Logic.
+      </p>
+    </section>
+
+    <div id="configBanner" class="banner hidden">
+      <strong>Preview mode.</strong> This build is not connected to a Firebase project yet, so results
+      below are simulated and labeled as such. Connect a project (see <code>src/firebase-config.js</code>)
+      to run live hybrid inference.
+    </div>
+
+    <main>
+      <section class="panel input-panel">
+        <div class="panel-head">
+          <h3>1 · Your document</h3>
+          <div class="sample-row">
+            <span>Try a sample:</span>
+            <button class="ghost" data-sample="freelance">Freelance agreement</button>
+            <button class="ghost" data-sample="saas">SaaS terms</button>
+            <button class="ghost" id="clearBtn">Clear</button>
+          </div>
+        </div>
+        <textarea
+          id="docInput"
+          rows="12"
+          placeholder="Paste a contract, agreement, or terms of service here…"
+          aria-label="Document text"
+        ></textarea>
+        <div class="input-meta"><span id="charCount">0 characters</span><span>Text is processed by the engine you choose — on-device text never leaves this browser.</span></div>
+      </section>
+
+      <section class="panel actions-panel">
+        <h3>2 · Choose how to read it</h3>
+        <div class="actions">
+          <div class="action-card">
+            <button id="gistBtn" class="primary device">⚡ Instant gist</button>
+            <label class="mode-label" for="gistMode">Engine routing</label>
+            <select id="gistMode">
+              <option value="PREFER_ON_DEVICE" selected>Hybrid — on-device first, cloud fallback</option>
+              <option value="ONLY_ON_DEVICE">On-device only</option>
+              <option value="ONLY_IN_CLOUD">Cloud only</option>
+            </select>
+            <p>A 3-bullet plain-English summary plus red-flag phrases. Routed on-device first: fast, free, private.</p>
+          </div>
+          <div class="action-card">
+            <button id="deepBtn" class="primary cloud">🔍 Deep risk review</button>
+            <p class="deep-note">Cloud Gemini · structured output</p>
+            <p>Clause-by-clause breakdown with risk levels, the exact wording that matters, and questions to ask before you sign.</p>
+          </div>
+          <div class="action-card">
+            <button id="raceBtn" class="primary race">🏁 Race both engines</button>
+            <p class="deep-note">Same prompt · both engines · side by side</p>
+            <p>See hybrid inference with your own eyes: identical gist prompt, run on-device and in the cloud, with latency and source badges.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel results-panel">
+        <h3>3 · Results</h3>
+        <div id="results" class="results">
+          <p class="empty" id="emptyState">Nothing here yet — paste a document and run an analysis.</p>
+        </div>
+      </section>
+
+      <section class="panel how-panel">
+        <h3>How the hybrid split works</h3>
+        <div class="how-grid">
+          <div>
+            <h4>📱 On-device (Gemini Nano)</h4>
+            <p>Quick, private, everyday reading. Summaries and red-flag scans run locally in Chrome — they work offline, cost nothing, and the text never leaves the device. Perfect for a first pass over sensitive drafts.</p>
+          </div>
+          <div>
+            <h4>☁️ In-cloud (Gemini)</h4>
+            <p>Deep, high-stakes analysis. Long documents, structured clause extraction and nuanced risk reasoning go to a cloud Gemini model through the same Firebase AI Logic SDK — one API, two engines.</p>
+          </div>
+          <div>
+            <h4>🔀 One SDK, honest labels</h4>
+            <p>ClearTerms creates its models with <code>InferenceMode</code> from <code>firebase/ai</code> and reads <code>response.inferenceSource</code> on every reply — so the badge on each result is the engine that <em>actually</em> answered, not the one we hoped for.</p>
+          </div>
+        </div>
+        <p class="disclaimer">ClearTerms provides plain-language reading assistance, not legal advice. For binding decisions, consult a qualified attorney.</p>
+      </section>
+    </main>
+
+    <footer>
+      <p>Built with <strong>Firebase AI Logic</strong> hybrid inference (Gemini Nano on-device + Gemini in the cloud) · #BuildHybridAI 2026</p>
+    </footer>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
